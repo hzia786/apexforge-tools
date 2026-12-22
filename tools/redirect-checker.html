@@ -1,1 +1,47 @@
-<!DOCTYPE html><html><head><title>Redirect Checker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Redirect Checker</h1><p>Follow redirect chains.</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirect Checker — SEOXoom Tools</title>
+  <meta name="description" content="Open a URL and inspect redirects in your browser network tools, or follow the first hop when CORS allows.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Redirect Checker</nav>
+    <h1>Redirect Checker</h1>
+    <p class="desc">Open a URL and inspect redirects in your browser network tools, or follow the first hop when CORS allows.</p>
+    <div class="tool-ui">
+
+      <input type="url" id="url" placeholder="https://example.com/old">
+      <div class="actions"><button class="btn" onclick="run()">Check</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        async function run() {
+          const u = document.getElementById("url").value.trim();
+          if (!u) return;
+          const out = document.getElementById("out");
+          out.style.display = "block";
+          try {
+            const r = await fetch(u, { redirect: "follow" });
+            out.innerHTML = "Final URL: " + r.url + "<br>Status: " + r.status;
+          } catch (e) {
+            out.innerHTML = "Browser blocked the full chain (CORS). Open the URL directly to see redirects:<br><a href=\"" + u + "\" target=\"_blank\" rel=\"noopener\">" + u + "</a>";
+          }
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

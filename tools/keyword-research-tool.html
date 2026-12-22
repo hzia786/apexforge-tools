@@ -1,1 +1,43 @@
-<!DOCTYPE html><html><head><title>Keyword Research Tool - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Keyword Research Tool</h1><p>Discover keywords (requires data provider).</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Premium</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyword Research Tool — SEOXoom Tools</title>
+  <meta name="description" content="Generate keyword ideas from a seed. Suggestions are pattern-based, not live search volume.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Keyword Research Tool</nav>
+    <h1>Keyword Research Tool</h1>
+    <p class="desc">Generate keyword ideas from a seed. Suggestions are pattern-based, not live search volume.</p>
+    <div class="tool-ui">
+
+      <input type="text" id="seed" placeholder="Seed keyword, e.g. wordpress seo">
+      <div class="actions"><button class="btn" onclick="run()">Find ideas</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        const mods = ["best","free","how to","what is","top","online","for beginners","checklist","guide","2026","near me","vs","examples","tools","services"];
+        function run() {
+          const s = document.getElementById("seed").value.trim();
+          if (!s) return;
+          const ideas = mods.map(m => m + " " + s).concat(mods.map(m => s + " " + m));
+          document.getElementById("out").innerHTML = [...new Set(ideas)].map(i => "• " + i).join("<br>");
+          document.getElementById("out").style.display = "block";
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

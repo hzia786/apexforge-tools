@@ -1,1 +1,53 @@
-<!DOCTYPE html><html><head><title>Poster Maker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Poster Maker</h1><p>Create posters.</p><p>Status: Planned</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poster Maker — SEOXoom Tools</title>
+  <meta name="description" content="Create a simple poster image.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Poster Maker</nav>
+    <h1>Poster Maker</h1>
+    <p class="desc">Create a simple poster image.</p>
+    <div class="tool-ui">
+
+      <input type="text" id="title" placeholder="Poster title" value="Event">
+      <input type="text" id="sub" placeholder="Subtitle">
+      <label>Color <input type="color" id="color" value="#0f172a"></label>
+      <div class="actions"><button class="btn" onclick="run()">Create poster</button></div>
+      <canvas id="c" width="600" height="800" style="max-width:100%;margin-top:1rem;border:1px solid #e2e8f0"></canvas>
+      <div id="dl"></div>
+      <script>
+        function run() {
+          const c = document.getElementById("c");
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = document.getElementById("color").value;
+          ctx.fillRect(0,0,600,800);
+          ctx.fillStyle = "#fff";
+          ctx.textAlign = "center";
+          ctx.font = "bold 54px system-ui";
+          ctx.fillText(document.getElementById("title").value || "Poster", 300, 360);
+          ctx.font = "24px system-ui";
+          ctx.fillText(document.getElementById("sub").value || "", 300, 420);
+          c.toBlob(b => {
+            document.getElementById("dl").innerHTML = '<a class="btn" href="' + URL.createObjectURL(b) + '" download="poster.png">Download poster</a>';
+          });
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

@@ -1,1 +1,57 @@
-<!DOCTYPE html><html><head><title>Invitation Maker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Invitation Maker</h1><p>Design invitations.</p><p>Status: Planned</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitation Maker — SEOXoom Tools</title>
+  <meta name="description" content="Create a simple invitation card.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Invitation Maker</nav>
+    <h1>Invitation Maker</h1>
+    <p class="desc">Create a simple invitation card.</p>
+    <div class="tool-ui">
+
+      <input type="text" id="title" placeholder="You're invited" value="You're invited">
+      <input type="text" id="event" placeholder="Event name">
+      <input type="text" id="when" placeholder="Date and time">
+      <div class="actions"><button class="btn" onclick="run()">Create invitation</button></div>
+      <canvas id="c" width="700" height="400" style="max-width:100%;margin-top:1rem;border:1px solid #e2e8f0"></canvas>
+      <div id="dl"></div>
+      <script>
+        function run() {
+          const c = document.getElementById("c");
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0,0,700,400);
+          ctx.strokeStyle = "#059669";
+          ctx.lineWidth = 8;
+          ctx.strokeRect(16,16,668,368);
+          ctx.fillStyle = "#0f172a";
+          ctx.textAlign = "center";
+          ctx.font = "bold 36px system-ui";
+          ctx.fillText(document.getElementById("title").value, 350, 140);
+          ctx.font = "22px system-ui";
+          ctx.fillText(document.getElementById("event").value || "", 350, 200);
+          ctx.fillText(document.getElementById("when").value || "", 350, 250);
+          c.toBlob(b => {
+            document.getElementById("dl").innerHTML = '<a class="btn" href="' + URL.createObjectURL(b) + '" download="invitation.png">Download invitation</a>';
+          });
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

@@ -1,1 +1,50 @@
-<!DOCTYPE html><html><head><title>PTCL Speed Test - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>PTCL Speed Test</h1><p>Network speed test reference.</p><p>Status: Planned</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speed Test — SEOXoom Tools</title>
+  <meta name="description" content="Rough download speed test using a small public file.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Speed Test</nav>
+    <h1>Speed Test</h1>
+    <p class="desc">Rough download speed test using a small public file.</p>
+    <div class="tool-ui">
+
+      <div class="actions"><button class="btn" onclick="run()">Run speed test</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        async function run() {
+          const out = document.getElementById("out");
+          out.style.display = "block";
+          out.textContent = "Testing...";
+          const url = "https://speed.cloudflare.com/__down?bytes=1000000";
+          const start = performance.now();
+          try {
+            const r = await fetch(url, { cache: "no-store" });
+            const buf = await r.arrayBuffer();
+            const sec = (performance.now() - start) / 1000;
+            const mbps = ((buf.byteLength * 8) / sec / 1e6).toFixed(2);
+            out.innerHTML = "Downloaded " + Math.round(buf.byteLength/1024) + " KB in " + sec.toFixed(2) + "s<br><strong>" + mbps + " Mbps</strong>";
+          } catch (e) {
+            out.textContent = "Test blocked by the browser: " + e.message;
+          }
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

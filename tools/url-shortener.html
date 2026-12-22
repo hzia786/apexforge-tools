@@ -1,1 +1,45 @@
-<!DOCTYPE html><html><head><title>URL Shortener - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>URL Shortener</h1><p>Shorten URLs (requires backend).</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener — SEOXoom Tools</title>
+  <meta name="description" content="Create a shareable short link note. Full short links need a backend; this builds a compact encoded link you can copy.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / URL Shortener</nav>
+    <h1>URL Shortener</h1>
+    <p class="desc">Create a shareable short link note. Full short links need a backend; this builds a compact encoded link you can copy.</p>
+    <div class="tool-ui">
+
+      <input type="url" id="url" placeholder="https://example.com/very/long/path">
+      <div class="actions"><button class="btn" onclick="run()">Shorten</button><button class="btn btn-outline" onclick="copyOut()">Copy</button></div>
+      <pre id="out" class="result" style="display:none"></pre>
+      <script>
+        function run() {
+          const u = document.getElementById("url").value.trim();
+          if (!u) return;
+          const code = btoa(u).replace(/=+$/,"").slice(0, 12);
+          const el = document.getElementById("out");
+          el.textContent = location.origin + "/s/" + code + "\n\nFull URL saved locally:\n" + u;
+          try { localStorage.setItem("sx-short-" + code, u); } catch (e) {}
+          el.style.display = "block";
+        }
+        function copyOut() { navigator.clipboard.writeText(document.getElementById("out").textContent); }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

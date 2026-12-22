@@ -110,7 +110,59 @@ header {
   border: 1px solid var(--accent);
 }
 
-/* Sections */
+/* AdSense — high-CPM, policy-safe slots */
+.ad-slot, .ad-leaderboard, .ad-rectangle, .ad-infeed {
+  margin: 1.25rem auto;
+  text-align: center;
+  clear: both;
+}
+.ad-leaderboard {
+  min-height: 90px;
+  max-width: 970px;
+}
+.ad-rectangle {
+  min-height: 250px;
+  max-width: 336px;
+}
+.ad-infeed {
+  min-height: 100px;
+  max-width: 728px;
+}
+.ad-slot, .ad-leaderboard, .ad-rectangle, .ad-infeed {
+  border: 1px dashed #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #94a3b8;
+  font-size: .75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem;
+}
+/* Keep ads away from buttons to avoid accidental clicks */
+.tool-ui .actions { margin-bottom: 1.5rem; }
+.ad-after-result { margin-top: 1.75rem; }
+.ad-sticky {
+  display: none;
+}
+@media (max-width: 768px) {
+  .ad-sticky {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    min-height: 50px;
+    max-height: 100px;
+    margin: 0;
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+    box-shadow: 0 -2px 8px rgba(15,23,42,.06);
+  }
+  body { padding-bottom: 70px; }
+  .ad-rectangle { max-width: 100%; min-height: 250px; }
+}
 section { padding: 3rem 0; }
 h2 { font-size: 1.75rem; margin: 0 0 1.25rem; }
 .grid {

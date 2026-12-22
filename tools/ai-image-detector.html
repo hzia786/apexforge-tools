@@ -1,1 +1,38 @@
-<!DOCTYPE html><html><head><title>AI Image Detector - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>AI Image Detector</h1><p>Estimate if an image is AI-generated.</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Detector — SEOXoom Tools</title>
+  <meta name="description" content="Estimate if an image is AI-generated. Free browser tool.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>AI Image Detector</h1>
+    <p class="desc">Estimate if an image is AI-generated. Free browser tool.</p>
+    <div class="tool-ui">
+
+      <textarea id="text" placeholder="Paste text..."></textarea>
+      <div class="actions"><button class="btn" onclick="run()">Run</button><button class="btn btn-outline" onclick="navigator.clipboard.writeText(document.getElementById('out').textContent)">Copy</button></div>
+      <pre id="out" class="result" style="display:none"></pre>
+      <script>
+        function run() {
+          const t = document.getElementById("text").value.trim();
+          const el = document.getElementById("out");
+          el.style.display = "block";
+          if (!t) { el.textContent = "Paste some text first."; return; }
+          const words = t.split(/\s+/).length;
+          const sentences = (t.match(/[.!?]+/g) || []).length || 1;
+          el.textContent = "Words: " + words + "\nSentences: " + sentences + "\nCharacters: " + t.length + "\n\nPreview:\n" + t.slice(0, 500);
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

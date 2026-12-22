@@ -1,1 +1,50 @@
-<!DOCTYPE html><html><head><title>Paraphrasing Tool - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Paraphrasing Tool</h1><p>Paraphrase sentences and paragraphs.</p><p>Status: Planned</p><p>Engine: backend/AI</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paraphrasing Tool — SEOXoom Tools</title>
+  <meta name="description" content="Rewrite text with simple synonym and structure changes. Runs in your browser.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Paraphrasing Tool</nav>
+    <h1>Paraphrasing Tool</h1>
+    <p class="desc">Rewrite text with simple synonym and structure changes. Runs in your browser.</p>
+    <div class="tool-ui">
+
+      <textarea id="text" placeholder="Paste text to paraphrase..."></textarea>
+      <div class="actions"><button class="btn" onclick="run()">Paraphrase</button><button class="btn btn-outline" onclick="copyOut()">Copy</button></div>
+      <pre id="out" class="result" style="display:none"></pre>
+      <script>
+        const map = {important:"key", use:"apply", help:"assist", make:"create", show:"display", need:"require", get:"obtain", big:"large", small:"minor", good:"strong", bad:"poor", start:"begin", end:"finish", people:"users", website:"site"};
+        function run() {
+          let t = document.getElementById("text").value;
+          if (!t.trim()) return;
+          t = t.replace(/\b(\w+)\b/g, (w) => {
+            const k = w.toLowerCase();
+            if (!map[k]) return w;
+            const r = map[k];
+            return w[0] === w[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r;
+          });
+          const el = document.getElementById("out");
+          el.textContent = t;
+          el.style.display = "block";
+        }
+        function copyOut() { navigator.clipboard.writeText(document.getElementById("out").textContent); }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

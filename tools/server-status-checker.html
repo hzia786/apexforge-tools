@@ -1,1 +1,50 @@
-<!DOCTYPE html><html><head><title>Server Status Checker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Server Status Checker</h1><p>Check HTTP status and response time.</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server Status Checker — SEOXoom Tools</title>
+  <meta name="description" content="Check basic reachability and response time from your browser.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Server Status Checker</nav>
+    <h1>Server Status Checker</h1>
+    <p class="desc">Check basic reachability and response time from your browser.</p>
+    <div class="tool-ui">
+
+      <input type="url" id="url" placeholder="https://example.com">
+      <div class="actions"><button class="btn" onclick="run()">Check status</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        async function run() {
+          let u = document.getElementById("url").value.trim();
+          if (!u) return;
+          if (!/^https?:\/\//.test(u)) u = "https://" + u;
+          const out = document.getElementById("out");
+          out.style.display = "block";
+          out.textContent = "Checking...";
+          const start = performance.now();
+          try {
+            await fetch(u, { mode: "no-cors", cache: "no-store" });
+            out.innerHTML = "Reachable from this browser. Round trip about " + Math.round(performance.now() - start) + " ms.";
+          } catch (e) {
+            out.textContent = "Not reachable: " + e.message;
+          }
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

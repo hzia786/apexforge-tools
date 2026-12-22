@@ -1,1 +1,50 @@
-<!DOCTYPE html><html><head><title>Domain Hosting Checker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Domain Hosting Checker</h1><p>DNS and hosting information.</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain Hosting Checker — SEOXoom Tools</title>
+  <meta name="description" content="Look up public DNS records for a domain.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Domain Hosting Checker</nav>
+    <h1>Domain Hosting Checker</h1>
+    <p class="desc">Look up public DNS records for a domain.</p>
+    <div class="tool-ui">
+
+      <input type="text" id="domain" placeholder="example.com">
+      <div class="actions"><button class="btn" onclick="run()">Check DNS</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        async function run() {
+          const d = document.getElementById("domain").value.trim().replace(/^https?:\/\//,"").split("/")[0];
+          if (!d) return;
+          const out = document.getElementById("out");
+          out.style.display = "block";
+          out.textContent = "Looking up...";
+          try {
+            const r = await fetch("https://dns.google/resolve?name=" + encodeURIComponent(d) + "&type=A");
+            const data = await r.json();
+            const answers = (data.Answer || []).map(a => a.data).join("<br>") || "No A records returned";
+            out.innerHTML = "<strong>" + d + "</strong><br>" + answers;
+          } catch (e) {
+            out.textContent = "DNS lookup failed: " + e.message;
+          }
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

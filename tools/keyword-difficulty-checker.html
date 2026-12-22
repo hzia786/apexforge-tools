@@ -1,1 +1,47 @@
-<!DOCTYPE html><html><head><title>Keyword Difficulty Checker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Keyword Difficulty Checker</h1><p>Estimate ranking difficulty (third-party metrics).</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Premium</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyword Difficulty Checker — SEOXoom Tools</title>
+  <meta name="description" content="Estimate relative difficulty from keyword traits. This is a heuristic, not a third-party KD score.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Keyword Difficulty Checker</nav>
+    <h1>Keyword Difficulty Checker</h1>
+    <p class="desc">Estimate relative difficulty from keyword traits. This is a heuristic, not a third-party KD score.</p>
+    <div class="tool-ui">
+
+      <input type="text" id="kw" placeholder="Keyword">
+      <div class="actions"><button class="btn" onclick="run()">Estimate</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        function run() {
+          const k = document.getElementById("kw").value.trim().toLowerCase();
+          if (!k) return;
+          const words = k.split(/\s+/).length;
+          let score = 40 + words * 8;
+          if (/best|top|buy|cheap|review/.test(k)) score += 15;
+          if (words >= 4) score -= 10;
+          score = Math.max(10, Math.min(95, score));
+          const label = score < 35 ? "Easier" : score < 60 ? "Medium" : "Harder";
+          document.getElementById("out").innerHTML = "<strong>Heuristic score: " + score + "/100</strong> — " + label + "<br>Not a Moz/Ahrefs score. Longer, specific phrases are usually easier.";
+          document.getElementById("out").style.display = "block";
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

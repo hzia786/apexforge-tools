@@ -1,1 +1,46 @@
-<!DOCTYPE html><html><head><title>Keyword Position Checker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Keyword Position Checker</h1><p>Check keyword rankings (requires SERP provider).</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Premium</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyword Position Checker — SEOXoom Tools</title>
+  <meta name="description" content="Open Google results for a keyword so you can check a URL’s position. No fabricated rankings.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Keyword Position Checker</nav>
+    <h1>Keyword Position Checker</h1>
+    <p class="desc">Open Google results for a keyword so you can check a URL’s position. No fabricated rankings.</p>
+    <div class="tool-ui">
+
+      <input type="text" id="kw" placeholder="Keyword">
+      <input type="url" id="url" placeholder="Optional: your page URL">
+      <div class="actions"><button class="btn" onclick="run()">Check on Google</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        function run() {
+          const kw = document.getElementById("kw").value.trim();
+          const url = document.getElementById("url").value.trim();
+          if (!kw) return alert("Enter a keyword");
+          const q = url ? kw + " site:" + (new URL(url).hostname) : kw;
+          const link = "https://www.google.com/search?q=" + encodeURIComponent(q);
+          document.getElementById("out").innerHTML = "Opens real Google results. We do not invent positions.<br><a class=\"btn\" href=\"" + link + "\" target=\"_blank\" rel=\"noopener\">Open Google</a>";
+          document.getElementById("out").style.display = "block";
+          window.open(link, "_blank", "noopener");
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

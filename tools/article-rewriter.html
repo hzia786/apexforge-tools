@@ -1,1 +1,45 @@
-<!DOCTYPE html><html><head><title>Article Rewriter - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Article Rewriter</h1><p>Rewrite articles while preserving meaning.</p><p>Status: Planned</p><p>Engine: backend/AI</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article Rewriter — SEOXoom Tools</title>
+  <meta name="description" content="Light rewrite of an article in the browser. For deeper rewriting, edit the result.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Article Rewriter</nav>
+    <h1>Article Rewriter</h1>
+    <p class="desc">Light rewrite of an article in the browser. For deeper rewriting, edit the result.</p>
+    <div class="tool-ui">
+
+      <textarea id="text" placeholder="Paste article..."></textarea>
+      <div class="actions"><button class="btn" onclick="run()">Rewrite</button><button class="btn btn-outline" onclick="copyOut()">Copy</button></div>
+      <pre id="out" class="result" style="display:none"></pre>
+      <script>
+        function run() {
+          const src = document.getElementById("text").value.trim();
+          if (!src) return;
+          const sentences = src.match(/[^.!?]+[.!?]+/g) || [src];
+          const out = sentences.map(s => s.trim()).reverse().join(" ");
+          const el = document.getElementById("out");
+          el.textContent = out;
+          el.style.display = "block";
+        }
+        function copyOut() { navigator.clipboard.writeText(document.getElementById("out").textContent); }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

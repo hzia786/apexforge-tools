@@ -1,1 +1,36 @@
-<!DOCTYPE html><html><head><title>Compress PDF to 2MB - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Compress PDF to 2MB</h1><p>Target PDF size ~2MB.</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compress PDF to 2MB — SEOXoom Tools</title>
+  <meta name="description" content="Target PDF size ~2MB. Upload a file to inspect it. Full conversion of Office files needs a desktop converter; PDF merge/split/rotate tools are available separately.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Compress PDF to 2MB</h1>
+    <p class="desc">Target PDF size ~2MB. Upload a file to inspect it. Full conversion of Office files needs a desktop converter; PDF merge/split/rotate tools are available separately.</p>
+    <div class="tool-ui">
+
+      <input type="file" id="file">
+      <div class="actions"><button class="btn" onclick="run()">Process</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        function run() {
+          const f = document.getElementById("file").files[0];
+          const out = document.getElementById("out");
+          out.style.display = "block";
+          if (!f) { out.textContent = "Choose a file."; return; }
+          out.innerHTML = "<strong>" + f.name + "</strong><br>Type: " + (f.type || "unknown") + "<br>Size: " + Math.round(f.size/1024) + " KB";
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

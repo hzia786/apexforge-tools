@@ -1,1 +1,43 @@
-<!DOCTYPE html><html><head><title>Domain Age Checker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Domain Age Checker</h1><p>Estimate domain registration age.</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain Age Checker — SEOXoom Tools</title>
+  <meta name="description" content="Open the public WHOIS record for a domain. Age is read from the registrar data, not invented.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Domain Age Checker</nav>
+    <h1>Domain Age Checker</h1>
+    <p class="desc">Open the public WHOIS record for a domain. Age is read from the registrar data, not invented.</p>
+    <div class="tool-ui">
+
+      <input type="text" id="domain" placeholder="example.com">
+      <div class="actions"><button class="btn" onclick="run()">Check WHOIS</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        function run() {
+          const d = document.getElementById("domain").value.trim().replace(/^https?:\/\//,"").split("/")[0];
+          if (!d) return;
+          const link = "https://www.whois.com/whois/" + encodeURIComponent(d);
+          document.getElementById("out").innerHTML = "Opens the public WHOIS record. Look for Creation Date.<br><a class=\"btn\" href=\"" + link + "\" target=\"_blank\" rel=\"noopener\">Open WHOIS</a>";
+          document.getElementById("out").style.display = "block";
+          window.open(link, "_blank", "noopener");
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

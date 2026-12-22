@@ -1,1 +1,50 @@
-<!DOCTYPE html><html><head><title>GEO IP Locator - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>GEO IP Locator</h1><p>Approximate location from IP.</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEO IP Locator — SEOXoom Tools</title>
+  <meta name="description" content="Look up approximate location for an IP or your current IP.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / GEO IP Locator</nav>
+    <h1>GEO IP Locator</h1>
+    <p class="desc">Look up approximate location for an IP or your current IP.</p>
+    <div class="tool-ui">
+
+      <input type="text" id="ip" placeholder="Leave empty for your IP, or enter an IP">
+      <div class="actions"><button class="btn" onclick="run()">Locate</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        async function run() {
+          const ip = document.getElementById("ip").value.trim();
+          const endpoint = ip ? "https://ipapi.co/" + encodeURIComponent(ip) + "/json/" : "https://ipapi.co/json/";
+          const out = document.getElementById("out");
+          out.style.display = "block";
+          out.textContent = "Looking up...";
+          try {
+            const r = await fetch(endpoint);
+            const d = await r.json();
+            if (d.error) throw new Error(d.reason || "Lookup failed");
+            out.innerHTML = "<strong>" + (d.ip || "") + "</strong><br>" + [d.city, d.region, d.country_name].filter(Boolean).join(", ") + "<br>ISP: " + (d.org || "n/a") + "<br>Timezone: " + (d.timezone || "n/a");
+          } catch (e) {
+            out.textContent = "Lookup unavailable from this browser (" + e.message + "). Try again or check the IP on a public geo service.";
+          }
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

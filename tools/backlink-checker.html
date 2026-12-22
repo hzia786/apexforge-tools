@@ -1,1 +1,37 @@
-<!DOCTYPE html><html><head><title>Backlink Checker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Backlink Checker</h1><p>View referring domains and links (requires SEO data provider).</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Premium</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backlink Checker — SEOXoom Tools</title>
+  <meta name="description" content="View referring domains and links (requires SEO data provider). Free tool. Live third-party scores are not invented — use the public check below.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Backlink Checker</h1>
+    <p class="desc">View referring domains and links (requires SEO data provider). Free tool. Live third-party scores are not invented — use the public check below.</p>
+    <div class="tool-ui">
+
+      <input type="url" id="url" placeholder="https://example.com">
+      <div class="actions"><button class="btn" onclick="run()">Open check</button></div>
+      <div id="out" class="result" style="display:none"></div>
+      <script>
+        function run() {
+          const u = document.getElementById("url").value.trim();
+          if (!u) return alert("Enter a URL");
+          const out = document.getElementById("out");
+          out.style.display = "block";
+          out.innerHTML = "Opens a real public check. We do not invent scores.<br><a class=\"btn\" href=\"" + u + "\" target=\"_blank\" rel=\"noopener\">Open URL</a>";
+          window.open(u, "_blank", "noopener");
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

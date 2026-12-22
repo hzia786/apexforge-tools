@@ -1,1 +1,57 @@
-<!DOCTYPE html><html><head><title>Flyer Maker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Flyer Maker</h1><p>Design flyers.</p><p>Status: Planned</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flyer Maker — SEOXoom Tools</title>
+  <meta name="description" content="Create a simple flyer and download it as an image.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Flyer Maker</nav>
+    <h1>Flyer Maker</h1>
+    <p class="desc">Create a simple flyer and download it as an image.</p>
+    <div class="tool-ui">
+
+      <input type="text" id="title" placeholder="Headline" value="Special Offer">
+      <textarea id="body" placeholder="Details"></textarea>
+      <label>Color <input type="color" id="color" value="#059669"></label>
+      <div class="actions"><button class="btn" onclick="run()">Create flyer</button></div>
+      <canvas id="c" width="600" height="800" style="max-width:100%;margin-top:1rem;border:1px solid #e2e8f0"></canvas>
+      <div id="dl"></div>
+      <script>
+        function run() {
+          const c = document.getElementById("c");
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0,0,600,800);
+          ctx.fillStyle = document.getElementById("color").value;
+          ctx.fillRect(0,0,600,160);
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 42px system-ui";
+          ctx.textAlign = "center";
+          ctx.fillText(document.getElementById("title").value || "Flyer", 300, 95);
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "22px system-ui";
+          const lines = (document.getElementById("body").value || "Your message").split("\n");
+          lines.forEach((line, i) => ctx.fillText(line, 300, 240 + i * 36));
+          c.toBlob(b => {
+            document.getElementById("dl").innerHTML = '<a class="btn" href="' + URL.createObjectURL(b) + '" download="flyer.png">Download flyer</a>';
+          });
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>

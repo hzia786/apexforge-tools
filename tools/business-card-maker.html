@@ -1,1 +1,57 @@
-<!DOCTYPE html><html><head><title>Business Card Maker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Business Card Maker</h1><p>Design business cards.</p><p>Status: Planned</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Card Maker — SEOXoom Tools</title>
+  <meta name="description" content="Create a simple business card image.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a><a href="https://seoxoom.com/blog/" target="_blank" rel="noopener">Blog</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/all.html">All Tools</a> / Business Card Maker</nav>
+    <h1>Business Card Maker</h1>
+    <p class="desc">Create a simple business card image.</p>
+    <div class="tool-ui">
+
+      <input type="text" id="name" placeholder="Name" value="SEO XOOM">
+      <input type="text" id="role" placeholder="Role">
+      <input type="text" id="contact" placeholder="Email or phone">
+      <div class="actions"><button class="btn" onclick="run()">Create card</button></div>
+      <canvas id="c" width="700" height="400" style="max-width:100%;margin-top:1rem;border:1px solid #e2e8f0"></canvas>
+      <div id="dl"></div>
+      <script>
+        function run() {
+          const c = document.getElementById("c");
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(0,0,700,400);
+          ctx.fillStyle = "#059669";
+          ctx.fillRect(0,0,12,400);
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 36px system-ui";
+          ctx.fillText(document.getElementById("name").value || "Name", 40, 160);
+          ctx.font = "20px system-ui";
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText(document.getElementById("role").value || "", 40, 210);
+          ctx.fillStyle = "#fff";
+          ctx.fillText(document.getElementById("contact").value || "", 40, 270);
+          c.toBlob(b => {
+            document.getElementById("dl").innerHTML = '<a class="btn" href="' + URL.createObjectURL(b) + '" download="business-card.png">Download card</a>';
+          });
+        }
+      </script>
+
+    </div>
+    <p style="margin-top:1.5rem"><a href="/tools/all.html" class="btn btn-outline">All Tools</a></p>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+<script src="/js/ads.js"></script>
+</body>
+</html>
