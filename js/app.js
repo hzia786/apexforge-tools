@@ -56,11 +56,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }).join("");
   }
 
-  // Render categories
-  const cats = document.getElementById("categories");
+  // Render categories into the grid (not the section)
+  const cats = document.getElementById("category-grid");
   if (cats) {
     cats.innerHTML = CATEGORIES.map(c => `
-      <a href="/tools/category-${c.slug}.html" class="card" style="text-decoration:none;color:inherit">
+      <a href="/tools/category-${c.slug}.html" class="card" style="text-decoration:none;color:inherit;display:block">
         <h3>${c.name}</h3>
         <p>${c.count} tools</p>
       </a>`).join("");
