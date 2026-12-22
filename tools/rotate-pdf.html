@@ -1,1 +1,39 @@
-<!DOCTYPE html><html><head><title>Rotate PDF - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Rotate PDF</h1><p>Rotate PDF pages.</p><p>Status: Planned</p><p>Engine: client/backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rotate PDF — SEOXoom Tools</title>
+  <meta name="description" content="Rotate PDF pages in your browser. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Rotate PDF</h1>
+    <p class="desc">Rotate all pages of a PDF by 90°, 180°, or 270°. Client-side only.</p>
+    <div class="tool-ui">
+      <input type="file" id="file" accept="application/pdf">
+      <select id="deg"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
+      <div class="actions"><button class="btn" onclick="rotate()">Rotate</button></div>
+      <div id="out"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    async function rotate() {
+      const f = document.getElementById("file").files[0];
+      if (!f) return alert("Select a PDF");
+      const deg = parseInt(document.getElementById("deg").value);
+      const { PDFDocument, degrees } = PDFLib;
+      const bytes = await f.arrayBuffer();
+      const doc = await PDFDocument.load(bytes);
+      doc.getPages().forEach(p => p.setRotation(degrees(deg)));
+      const out = await doc.save();
+      const url = URL.createObjectURL(new Blob([out], { type: "application/pdf" }));
+      document.getElementById("out").innerHTML = `<a href="${url}" download="rotated.pdf" class="btn" style="margin-top:1rem;display:inline-block">Download rotated.pdf</a>`;
+    }
+  </script>
+</body>
+</html>

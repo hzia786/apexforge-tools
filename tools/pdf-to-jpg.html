@@ -1,1 +1,44 @@
-<!DOCTYPE html><html><head><title>PDF to JPG - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>PDF to JPG</h1><p>Convert PDF pages to images.</p><p>Status: Planned</p><p>Engine: client/backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to JPG — SEOXoom Tools</title>
+  <meta name="description" content="Convert PDF pages to images. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>PDF to JPG</h1>
+    <p class="desc">Render PDF pages to JPG images in the browser using PDF.js.</p>
+    <div class="tool-ui">
+      <input type="file" id="file" accept="application/pdf">
+      <div class="actions"><button class="btn" onclick="convert()">Convert</button></div>
+      <div id="out"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    async function convert() {
+      const f = document.getElementById("file").files[0];
+      if (!f) return alert("Select a PDF");
+      const data = await f.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data }).promise;
+      const out = document.getElementById("out");
+      out.innerHTML = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({ scale: 1.5 });
+        const canvas = document.createElement("canvas");
+        canvas.width = viewport.width; canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+        const url = canvas.toDataURL("image/jpeg", 0.9);
+        out.innerHTML += `<div style="margin:1rem 0"><img src="${url}" style="max-width:100%;border:1px solid #e2e8f0"><br><a href="${url}" download="page-${i}.jpg" class="btn" style="margin-top:.5rem;display:inline-block">Download page ${i}</a></div>`;
+      }
+    }
+  </script>
+</body>
+</html>

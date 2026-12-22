@@ -1,1 +1,40 @@
-<!DOCTYPE html><html><head><title>Emoji Tools - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Emoji Tools</h1><p>Emoji search and tools.</p><p>Status: Planned</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emoji Tools — SEOXoom Tools</title>
+  <meta name="description" content="Search and copy emojis. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Emoji Tools</h1>
+    <p class="desc">Click any emoji to copy it.</p>
+    <div class="tool-ui">
+      <input type="text" id="q" placeholder="Search (smile, heart, fire...)" oninput="render()">
+      <div id="list" style="font-size:1.8rem;line-height:2;margin-top:1rem"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    const emojis = [
+      {e:"😀",k:"smile grin"},{e:"😂",k:"laugh joy"},{e:"❤️",k:"heart love"},{e:"🔥",k:"fire hot"},
+      {e:"👍",k:"thumbs up"},{e:"🎉",k:"party celebrate"},{e:"✅",k:"check done"},{e:"⭐",k:"star"},
+      {e:"🚀",k:"rocket"},{e:"💡",k:"idea light"},{e:"📈",k:"chart growth"},{e:"🔍",k:"search"},
+      {e:"💻",k:"computer"},{e:"📱",k:"phone"},{e:"🌟",k:"star"},{e:"😎",k:"cool"},
+      {e:"🙏",k:"thanks"},{e:"💯",k:"100 perfect"},{e:"✨",k:"sparkle"},{e:"🏆",k:"trophy"}
+    ];
+    function render() {
+      const q = document.getElementById("q").value.toLowerCase();
+      const filtered = emojis.filter(x => !q || x.k.includes(q) || x.e.includes(q));
+      document.getElementById("list").innerHTML = filtered.map(x =>
+        `<span style="cursor:pointer;margin:.3rem" onclick="copy('${x.e}')" title="${x.k}">${x.e}</span>`
+      ).join("") || "No matches";
+    }
+    function copy(e) { navigator.clipboard.writeText(e); }
+    render();
+  </script>
+</body>
+</html>

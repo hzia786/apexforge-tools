@@ -1,1 +1,49 @@
-<!DOCTYPE html><html><head><title>Resume Builder - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Resume Builder</h1><p>Build professional resumes.</p><p>Status: Planned</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder — SEOXoom Tools</title>
+  <meta name="description" content="Build a simple resume and download as text. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Resume Builder</h1>
+    <p class="desc">Fill in the fields to generate a clean plain-text resume.</p>
+    <div class="tool-ui">
+      <input type="text" id="name" placeholder="Full name">
+      <input type="text" id="title" placeholder="Job title">
+      <input type="text" id="contact" placeholder="Email · Phone · Location">
+      <textarea id="summary" placeholder="Professional summary"></textarea>
+      <textarea id="exp" placeholder="Experience (one role per line)"></textarea>
+      <textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+      <div class="actions"><button class="btn" onclick="build()">Build Resume</button><button class="btn btn-outline" onclick="download()">Download .txt</button></div>
+      <pre id="result" class="result" style="display:none"></pre>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function build() {
+      const name = document.getElementById("name").value || "Your Name";
+      const title = document.getElementById("title").value || "";
+      const contact = document.getElementById("contact").value || "";
+      const summary = document.getElementById("summary").value || "";
+      const exp = document.getElementById("exp").value || "";
+      const skills = document.getElementById("skills").value || "";
+      let r = `${name}\n${title}\n${contact}\n\nSUMMARY\n${summary}\n\nEXPERIENCE\n${exp}\n\nSKILLS\n${skills}\n`;
+      document.getElementById("result").textContent = r;
+      document.getElementById("result").style.display = "block";
+      return r;
+    }
+    function download() {
+      const text = build();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], {type:"text/plain"}));
+      a.download = "resume.txt";
+      a.click();
+    }
+  </script>
+</body>
+</html>

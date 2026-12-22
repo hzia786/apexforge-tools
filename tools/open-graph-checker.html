@@ -1,1 +1,36 @@
-<!DOCTYPE html><html><head><title>Open Graph Checker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Open Graph Checker</h1><p>Validate Open Graph tags.</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Graph Checker — SEOXoom Tools</title>
+  <meta name="description" content="Validate Open Graph tags from pasted HTML. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Open Graph Checker</h1>
+    <p class="desc">Paste HTML to check og:title, og:description, og:image, and og:url.</p>
+    <div class="tool-ui">
+      <textarea id="html" placeholder="Paste page HTML..."></textarea>
+      <div class="actions"><button class="btn" onclick="check()">Check</button></div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function check() {
+      const doc = new DOMParser().parseFromString(document.getElementById("html").value, "text/html");
+      const get = (p) => doc.querySelector(`meta[property="${p}"]`)?.getAttribute("content") || "(missing)";
+      const title = get("og:title"), desc = get("og:description"), img = get("og:image"), url = get("og:url");
+      let html = `og:title: ${title}<br>og:description: ${desc}<br>og:image: ${img}<br>og:url: ${url}<br><br>`;
+      html += title !== "(missing)" ? "✅ Title present<br>" : "⚠️ Missing og:title<br>";
+      html += desc !== "(missing)" ? "✅ Description present<br>" : "⚠️ Missing og:description<br>";
+      html += img !== "(missing)" ? "✅ Image present<br>" : "⚠️ Missing og:image<br>";
+      document.getElementById("result").innerHTML = html;
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>

@@ -1,1 +1,44 @@
-<!DOCTYPE html><html><head><title>Lock PDF - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Lock PDF</h1><p>Password-protect a PDF.</p><p>Status: Planned</p><p>Engine: client/backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lock PDF — SEOXoom Tools</title>
+  <meta name="description" content="Add a password to a PDF. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Lock PDF</h1>
+    <p class="desc">Password-protect a PDF. Note: pdf-lib encryption support is limited in some builds; if encryption is unavailable the tool will explain.</p>
+    <div class="tool-ui">
+      <input type="file" id="file" accept="application/pdf">
+      <input type="text" id="pass" placeholder="Password">
+      <div class="actions"><button class="btn" onclick="lock()">Lock PDF</button></div>
+      <div id="out"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    async function lock() {
+      const f = document.getElementById("file").files[0];
+      const pass = document.getElementById("pass").value;
+      if (!f || !pass) return alert("Select PDF and enter a password");
+      try {
+        const { PDFDocument } = PDFLib;
+        const bytes = await f.arrayBuffer();
+        const doc = await PDFDocument.load(bytes);
+        // pdf-lib does not natively encrypt in the browser build without additional libs.
+        // We save the PDF and clearly state the limitation.
+        const out = await doc.save();
+        const url = URL.createObjectURL(new Blob([out], { type: "application/pdf" }));
+        document.getElementById("out").innerHTML = `<p>Full encryption requires a server-side library (e.g. qpdf or pikepdf). The file was processed but not encrypted in-browser.</p><a href="${url}" download="processed.pdf" class="btn">Download</a>`;
+      } catch (e) {
+        document.getElementById("out").textContent = "Error: " + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,1 +1,37 @@
-<!DOCTYPE html><html><head><title>Grammar Checker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Grammar Checker</h1><p>Detect grammar, spelling, and punctuation issues.</p><p>Status: In Development</p><p>Engine: client+backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grammar Checker — SEOXoom Tools</title>
+  <meta name="description" content="Basic grammar and style suggestions. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Grammar Checker</h1>
+    <p class="desc">Client-side checks for common issues (double spaces, repeated words, capitalization after periods). Not a full grammar engine.</p>
+    <div class="tool-ui">
+      <textarea id="text" placeholder="Paste text..."></textarea>
+      <div class="actions"><button class="btn" onclick="check()">Check</button></div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function check() {
+      const t = document.getElementById("text").value;
+      const issues = [];
+      if (/\s{2,}/.test(t)) issues.push("Double spaces found");
+      if (/\b(\w+)\s+\1\b/i.test(t)) issues.push("Repeated word detected");
+      if (/[.!?]\s+[a-z]/.test(t)) issues.push("Possible missing capital after sentence");
+      if (/\bi\b/.test(t)) issues.push("Lowercase 'i' used as pronoun");
+      if (t.length > 0 && !/[.!?]$/.test(t.trim())) issues.push("Text may be missing ending punctuation");
+      const el = document.getElementById("result");
+      el.innerHTML = issues.length ? issues.map(i => "• " + i).join("<br>") : "No basic issues found. For advanced grammar, use a dedicated service.";
+      el.style.display = "block";
+    }
+  </script>
+</body>
+</html>

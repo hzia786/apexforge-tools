@@ -1,1 +1,43 @@
-<!DOCTYPE html><html><head><title>Split PDF - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Split PDF</h1><p>Split PDF into separate files.</p><p>Status: Planned</p><p>Engine: client/backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split PDF — SEOXoom Tools</title>
+  <meta name="description" content="Split a PDF into individual pages. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Split PDF</h1>
+    <p class="desc">Extract every page as a separate PDF. Runs in your browser.</p>
+    <div class="tool-ui">
+      <input type="file" id="file" accept="application/pdf">
+      <div class="actions"><button class="btn" onclick="split()">Split</button></div>
+      <div id="out"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    async function split() {
+      const f = document.getElementById("file").files[0];
+      if (!f) return alert("Select a PDF");
+      const { PDFDocument } = PDFLib;
+      const bytes = await f.arrayBuffer();
+      const src = await PDFDocument.load(bytes);
+      const out = document.getElementById("out");
+      out.innerHTML = "";
+      for (let i = 0; i < src.getPageCount(); i++) {
+        const doc = await PDFDocument.create();
+        const [page] = await doc.copyPages(src, [i]);
+        doc.addPage(page);
+        const saved = await doc.save();
+        const url = URL.createObjectURL(new Blob([saved], { type: "application/pdf" }));
+        out.innerHTML += `<a href="${url}" download="page-${i+1}.pdf" class="btn" style="margin:.4rem;display:inline-block">Page ${i+1}</a>`;
+      }
+    }
+  </script>
+</body>
+</html>

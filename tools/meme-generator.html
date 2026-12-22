@@ -1,1 +1,54 @@
-<!DOCTYPE html><html><head><title>Meme Generator - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Meme Generator</h1><p>Create memes from images.</p><p>Status: Planned</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meme Generator — SEOXoom Tools</title>
+  <meta name="description" content="Create simple memes with top and bottom text. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Meme Generator</h1>
+    <p class="desc">Upload an image and add top/bottom text. Download the result.</p>
+    <div class="tool-ui">
+      <input type="file" id="file" accept="image/*">
+      <input type="text" id="top" placeholder="Top text">
+      <input type="text" id="bottom" placeholder="Bottom text">
+      <div class="actions"><button class="btn" onclick="make()">Generate Meme</button></div>
+      <canvas id="c" style="max-width:100%;margin-top:1rem;display:none"></canvas>
+      <div id="dl"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function make() {
+      const f = document.getElementById("file").files[0];
+      if (!f) return alert("Select an image");
+      const img = new Image();
+      img.onload = () => {
+        const c = document.getElementById("c");
+        c.width = img.width; c.height = img.height;
+        c.style.display = "block";
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        ctx.fillStyle = "white";
+        ctx.strokeStyle = "black";
+        ctx.lineWidth = Math.max(4, img.width / 150);
+        ctx.font = `bold ${Math.floor(img.width / 12)}px Impact, system-ui`;
+        ctx.textAlign = "center";
+        const top = document.getElementById("top").value.toUpperCase();
+        const bot = document.getElementById("bottom").value.toUpperCase();
+        if (top) { ctx.strokeText(top, img.width/2, img.height*0.12); ctx.fillText(top, img.width/2, img.height*0.12); }
+        if (bot) { ctx.strokeText(bot, img.width/2, img.height*0.92); ctx.fillText(bot, img.width/2, img.height*0.92); }
+        c.toBlob(b => {
+          const url = URL.createObjectURL(b);
+          document.getElementById("dl").innerHTML = `<a href="${url}" download="meme.png" class="btn" style="margin-top:.75rem;display:inline-block">Download meme</a>`;
+        });
+      };
+      img.src = URL.createObjectURL(f);
+    }
+  </script>
+</body>
+</html>

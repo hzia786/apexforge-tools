@@ -1,1 +1,43 @@
-<!DOCTYPE html><html><head><title>Logo Maker - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Logo Maker</h1><p>Create simple logos.</p><p>Status: Planned</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Maker — SEOXoom Tools</title>
+  <meta name="description" content="Create a simple text logo. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Logo Maker</h1>
+    <p class="desc">Generate a simple text logo on a colored background.</p>
+    <div class="tool-ui">
+      <input type="text" id="text" value="SEOXoom" placeholder="Brand name">
+      <label>Background <input type="color" id="bg" value="#059669"></label>
+      <label>Text <input type="color" id="fg" value="#ffffff"></label>
+      <div class="actions"><button class="btn" onclick="make()">Create Logo</button></div>
+      <canvas id="c" width="400" height="160" style="margin-top:1rem;border:1px solid #e2e8f0"></canvas>
+      <div id="dl"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function make() {
+      const c = document.getElementById("c");
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = document.getElementById("bg").value;
+      ctx.fillRect(0, 0, 400, 160);
+      ctx.fillStyle = document.getElementById("fg").value;
+      ctx.font = "bold 42px system-ui";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(document.getElementById("text").value || "Logo", 200, 80);
+      c.toBlob(b => {
+        document.getElementById("dl").innerHTML = `<a href="${URL.createObjectURL(b)}" download="logo.png" class="btn" style="margin-top:.75rem;display:inline-block">Download logo</a>`;
+      });
+    }
+    make();
+  </script>
+</body>
+</html>

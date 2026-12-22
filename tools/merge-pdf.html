@@ -1,1 +1,42 @@
-<!DOCTYPE html><html><head><title>Merge PDF - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Merge PDF</h1><p>Combine multiple PDFs.</p><p>Status: Planned</p><p>Engine: client/backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merge PDF — SEOXoom Tools</title>
+  <meta name="description" content="Merge multiple PDF files in your browser. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Merge PDF</h1>
+    <p class="desc">Combine multiple PDFs into one. Processing happens entirely in your browser with pdf-lib.</p>
+    <div class="tool-ui">
+      <input type="file" id="files" accept="application/pdf" multiple>
+      <div class="actions"><button class="btn" onclick="merge()">Merge PDFs</button></div>
+      <div id="out"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    async function merge() {
+      const files = [...document.getElementById("files").files];
+      if (files.length < 2) return alert("Select at least 2 PDFs");
+      const { PDFDocument } = PDFLib;
+      const merged = await PDFDocument.create();
+      for (const f of files) {
+        const bytes = await f.arrayBuffer();
+        const doc = await PDFDocument.load(bytes);
+        const pages = await merged.copyPages(doc, doc.getPageIndices());
+        pages.forEach(p => merged.addPage(p));
+      }
+      const out = await merged.save();
+      const blob = new Blob([out], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      document.getElementById("out").innerHTML = `<a href="${url}" download="merged.pdf" class="btn" style="margin-top:1rem;display:inline-block">Download merged.pdf</a>`;
+    }
+  </script>
+</body>
+</html>
