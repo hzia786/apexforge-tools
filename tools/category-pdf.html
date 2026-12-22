@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Tools — SEOXoom Tools</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>PDF Tools</h1>
+    <p>Full PDF processing (merge, split, convert, compress) requires backend libraries and is planned for later phases. Individual pages will be added as engines are implemented.</p>
+    <div id="list" class="grid"></div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEOXoom Tools</div></footer>
+  <script src="/js/tools.js"></script>
+  <script>
+    document.getElementById("list").innerHTML = TOOLS.filter(t => t.category === "PDF").map(t => `
+      <a href="/tools/${t.slug}.html" class="card" style="text-decoration:none;color:inherit">
+        <h3>${t.name}</h3><p>${t.desc}</p><span class="tag">${t.status}</span>
+      </a>`).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Graph Generator — SEOXoom Tools</title>
+  <meta name="description" content="Generate Open Graph meta tags for better social sharing.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>Open Graph Generator</h1>
+    <p class="desc">Create og:title, og:description, og:image, and og:url tags.</p>
+    <div class="tool-ui">
+      <input type="text" id="title" placeholder="Title">
+      <textarea id="desc" placeholder="Description"></textarea>
+      <input type="url" id="url" placeholder="https://example.com">
+      <input type="url" id="image" placeholder="Image URL">
+      <div class="actions"><button class="btn" onclick="gen()">Generate</button><button class="btn btn-outline" onclick="copy()">Copy</button></div>
+      <pre id="result" class="result" style="display:none"></pre>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEOXoom Tools</div></footer>
+  <script>
+    function gen() {
+      const t = document.getElementById("title").value || "Title";
+      const d = document.getElementById("desc").value || "";
+      const u = document.getElementById("url").value || "";
+      const i = document.getElementById("image").value || "";
+      let s = `<meta property="og:title" content="${t}">\n<meta property="og:description" content="${d}">\n`;
+      if (u) s += `<meta property="og:url" content="${u}">\n`;
+      if (i) s += `<meta property="og:image" content="${i}">\n`;
+      s += `<meta property="og:type" content="website">`;
+      const el = document.getElementById("result");
+      el.textContent = s;
+      el.style.display = "block";
+    }
+    function copy() { navigator.clipboard.writeText(document.getElementById("result").textContent); }
+  </script>
+</body>
+</html>

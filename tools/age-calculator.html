@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator — SEOXoom Tools</title>
+  <meta name="description" content="Calculate exact age in years, months, and days from date of birth.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>Age Calculator</h1>
+    <p class="desc">Enter your date of birth to see your exact age.</p>
+    <div class="tool-ui">
+      <label>Date of Birth</label>
+      <input type="date" id="dob">
+      <div class="actions"><button class="btn" onclick="calc()">Calculate Age</button></div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEOXoom Tools</div></footer>
+  <script>
+    function calc() {
+      const dob = new Date(document.getElementById("dob").value);
+      if (isNaN(dob)) return alert("Select a valid date");
+      const now = new Date();
+      let years = now.getFullYear() - dob.getFullYear();
+      let months = now.getMonth() - dob.getMonth();
+      let days = now.getDate() - dob.getDate();
+      if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+      if (months < 0) { years--; months += 12; }
+      document.getElementById("result").innerHTML = `<strong>${years}</strong> years, <strong>${months}</strong> months, <strong>${days}</strong> days`;
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Viewer & Formatter — SEOXoom Tools</title>
+  <meta name="description" content="Validate, format, and pretty-print JSON in your browser. Free developer tool.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>JSON Viewer</h1>
+    <p class="desc">Paste JSON to validate, format, and highlight. Runs entirely client-side.</p>
+    <div class="tool-ui">
+      <textarea id="input" placeholder='{"name":"SEOXoom","tools":112}'></textarea>
+      <div class="actions">
+        <button class="btn" onclick="format()">Format & Validate</button>
+        <button class="btn btn-outline" onclick="minify()">Minify</button>
+        <button class="btn btn-outline" onclick="copyResult()">Copy</button>
+      </div>
+      <pre id="result" class="result" style="display:none"></pre>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEOXoom Tools</div></footer>
+  <script>
+    function format() {
+      try {
+        const obj = JSON.parse(document.getElementById("input").value);
+        const pretty = JSON.stringify(obj, null, 2);
+        show(pretty, true);
+      } catch (e) {
+        show("Invalid JSON: " + e.message, false);
+      }
+    }
+    function minify() {
+      try {
+        const obj = JSON.parse(document.getElementById("input").value);
+        show(JSON.stringify(obj), true);
+      } catch (e) {
+        show("Invalid JSON: " + e.message, false);
+      }
+    }
+    function show(text, ok) {
+      const el = document.getElementById("result");
+      el.textContent = text;
+      el.style.display = "block";
+      el.style.borderColor = ok ? "#10b981" : "#ef4444";
+    }
+    function copyResult() {
+      const t = document.getElementById("result").textContent;
+      if (t) navigator.clipboard.writeText(t);
+    }
+  </script>
+</body>
+</html>

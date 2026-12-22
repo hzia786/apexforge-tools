@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robots.txt Generator — SEOXoom Tools</title>
+  <meta name="description" content="Create a robots.txt file with common rules. Free SEO tool.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>Robots.txt Generator</h1>
+    <p class="desc">Generate a basic robots.txt. Review and customize before uploading to your site root.</p>
+    <div class="tool-ui">
+      <label>Sitemap URL (optional)</label>
+      <input type="url" id="sitemap" placeholder="https://example.com/sitemap.xml">
+      <label><input type="checkbox" id="allowAll" checked> Allow all crawlers</label><br>
+      <label><input type="checkbox" id="disallowAdmin"> Disallow /admin/</label><br>
+      <label><input type="checkbox" id="disallowSearch"> Disallow /search</label>
+      <div class="actions">
+        <button class="btn" onclick="generate()">Generate robots.txt</button>
+        <button class="btn btn-outline" onclick="copyResult()">Copy</button>
+      </div>
+      <pre id="result" class="result" style="display:none"></pre>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEOXoom Tools</div></footer>
+  <script>
+    function generate() {
+      let txt = "User-agent: *\n";
+      if (document.getElementById("allowAll").checked) txt += "Allow: /\n";
+      if (document.getElementById("disallowAdmin").checked) txt += "Disallow: /admin/\n";
+      if (document.getElementById("disallowSearch").checked) txt += "Disallow: /search\n";
+      const sm = document.getElementById("sitemap").value;
+      if (sm) txt += `\nSitemap: ${sm}\n`;
+      const el = document.getElementById("result");
+      el.textContent = txt;
+      el.style.display = "block";
+    }
+    function copyResult() {
+      const t = document.getElementById("result").textContent;
+      if (t) navigator.clipboard.writeText(t).then(() => alert("Copied"));
+    }
+  </script>
+</body>
+</html>

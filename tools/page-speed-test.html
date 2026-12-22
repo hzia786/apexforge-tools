@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Speed Test — SEOXoom Tools</title>
+  <meta name="description" content="Check page performance using Google PageSpeed Insights. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>Page Speed Test</h1>
+    <p class="desc">Open Google’s official PageSpeed Insights for a real lab and field data report. We do not invent speed scores.</p>
+    <div class="tool-ui">
+      <label>URL to test</label>
+      <input type="url" id="url" placeholder="https://example.com">
+      <div class="actions">
+        <button class="btn" onclick="openPSI()">Open PageSpeed Insights</button>
+      </div>
+      <p style="color:#64748b;font-size:.95rem">You will be taken to <code>pagespeed.web.dev</code> with your URL pre-filled. Results come directly from Google.</p>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+  <script>
+    function openPSI() {
+      const u = document.getElementById("url").value.trim();
+      if (!u) return alert("Enter a URL");
+      const target = "https://pagespeed.web.dev/analysis?url=" + encodeURIComponent(u);
+      window.open(target, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>

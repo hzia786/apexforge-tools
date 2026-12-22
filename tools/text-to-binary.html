@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text to Binary Converter — SEOXoom Tools</title>
+  <meta name="description" content="Convert plain text to binary and binary back to text. Free client-side tool.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>Text to Binary</h1>
+    <p class="desc">Convert text ↔ binary instantly in your browser.</p>
+    <div class="tool-ui">
+      <textarea id="input" placeholder="Enter text or binary..."></textarea>
+      <div class="actions">
+        <button class="btn" onclick="toBinary()">Text → Binary</button>
+        <button class="btn btn-outline" onclick="toText()">Binary → Text</button>
+        <button class="btn btn-outline" onclick="copyResult()">Copy</button>
+      </div>
+      <pre id="result" class="result" style="display:none"></pre>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEOXoom Tools</div></footer>
+  <script>
+    function toBinary() {
+      const text = document.getElementById("input").value;
+      const binary = text.split("").map(c => c.charCodeAt(0).toString(2).padStart(8, "0")).join(" ");
+      show(binary);
+    }
+    function toText() {
+      try {
+        const bins = document.getElementById("input").value.trim().split(/\s+/);
+        const text = bins.map(b => String.fromCharCode(parseInt(b, 2))).join("");
+        show(text);
+      } catch { show("Invalid binary"); }
+    }
+    function show(t) {
+      const el = document.getElementById("result");
+      el.textContent = t;
+      el.style.display = "block";
+    }
+    function copyResult() {
+      const t = document.getElementById("result").textContent;
+      if (t) navigator.clipboard.writeText(t);
+    }
+  </script>
+</body>
+</html>

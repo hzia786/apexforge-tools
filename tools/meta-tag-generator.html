@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta Tag Generator — SEOXoom Tools</title>
+  <meta name="description" content="Generate SEO title, meta description, Open Graph, and Twitter Card tags. Free client-side tool.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>Meta Tag Generator</h1>
+    <p class="desc">Create optimized title, description, and social meta tags. Copy the code and paste into your <head>.</p>
+    <div class="tool-ui">
+      <label>Page Title</label>
+      <input type="text" id="title" placeholder="Best SEO Tools 2026 | SEOXoom">
+      <label>Meta Description</label>
+      <textarea id="desc" placeholder="Discover 100+ free SEO and online tools..."></textarea>
+      <label>Canonical URL</label>
+      <input type="url" id="url" placeholder="https://example.com/page">
+      <label>OG Image URL (optional)</label>
+      <input type="url" id="image" placeholder="https://example.com/og-image.jpg">
+      <div class="actions">
+        <button class="btn" onclick="generate()">Generate Tags</button>
+        <button class="btn btn-outline" onclick="copyResult()">Copy Result</button>
+      </div>
+      <pre id="result" class="result" style="display:none"></pre>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEOXoom Tools</div></footer>
+  <script>
+    function generate() {
+      const title = document.getElementById("title").value || "Untitled";
+      const desc = document.getElementById("desc").value || "";
+      const url = document.getElementById("url").value || "";
+      const image = document.getElementById("image").value || "";
+      let tags = `<!-- Primary Meta Tags -->\n<title>${title}</title>\n<meta name="description" content="${desc.replace(/"/g,'"')}">\n`;
+      if (url) tags += `<link rel="canonical" href="${url}">\n`;
+      tags += `\n<!-- Open Graph -->\n<meta property="og:title" content="${title}">\n<meta property="og:description" content="${desc.replace(/"/g,'"')}">\n`;
+      if (url) tags += `<meta property="og:url" content="${url}">\n`;
+      if (image) tags += `<meta property="og:image" content="${image}">\n`;
+      tags += `<meta property="og:type" content="website">\n\n<!-- Twitter -->\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${title}">\n<meta name="twitter:description" content="${desc.replace(/"/g,'"')}">\n`;
+      if (image) tags += `<meta name="twitter:image" content="${image}">\n`;
+      const el = document.getElementById("result");
+      el.textContent = tags;
+      el.style.display = "block";
+    }
+    function copyResult() {
+      const text = document.getElementById("result").textContent;
+      if (text) navigator.clipboard.writeText(text).then(() => alert("Copied!"));
+    }
+  </script>
+</body>
+</html>

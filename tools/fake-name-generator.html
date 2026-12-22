@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake Name Generator — SEOXoom Tools</title>
+  <meta name="description" content="Generate fictional sample names for testing. Not real people.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>Fake Name Generator</h1>
+    <p class="desc">Generate clearly fictional sample names for forms, demos, and testing. Not real identities.</p>
+    <div class="tool-ui">
+      <div class="actions"><button class="btn" onclick="generate()">Generate Names</button></div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEOXoom Tools</div></footer>
+  <script>
+    const first = ["Alex","Jordan","Taylor","Morgan","Casey","Riley","Avery","Quinn","Skyler","Dakota"];
+    const last = ["Smith","Johnson","Williams","Brown","Jones","Garcia","Miller","Davis","Wilson","Moore"];
+    function generate() {
+      let html = "";
+      for (let i = 0; i < 8; i++) {
+        const f = first[Math.floor(Math.random()*first.length)];
+        const l = last[Math.floor(Math.random()*last.length)];
+        html += `${f} ${l}<br>`;
+      }
+      document.getElementById("result").innerHTML = html;
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>

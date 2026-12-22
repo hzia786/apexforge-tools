@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Compressor — SEOXoom Tools</title>
+  <meta name="description" content="Compress JPG, PNG, and WebP images in your browser. Adjust quality and download the result.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>Image Compressor</h1>
+    <p class="desc">Compress images client-side using the Canvas API. Adjust quality and download the optimized file.</p>
+    <div class="tool-ui">
+      <input type="file" id="file" accept="image/*">
+      <label>Quality (1–100): <span id="qval">80</span></label>
+      <input type="range" id="quality" min="1" max="100" value="80" oninput="document.getElementById('qval').textContent=this.value">
+      <div class="actions">
+        <button class="btn" onclick="compress()">Compress</button>
+      </div>
+      <div id="preview"></div>
+      <div id="info" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEOXoom Tools</div></footer>
+  <script>
+    function compress() {
+      const file = document.getElementById("file").files[0];
+      if (!file) return alert("Select an image first");
+      const quality = document.getElementById("quality").value / 100;
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        canvas.toBlob(blob => {
+          const outUrl = URL.createObjectURL(blob);
+          const kb = (blob.size / 1024).toFixed(1);
+          const orig = (file.size / 1024).toFixed(1);
+          document.getElementById("info").innerHTML = `Original: ${orig} KB → Compressed: ${kb} KB<br><a href="${outUrl}" download="compressed-${file.name}" class="btn" style="margin-top:.5rem;display:inline-block">Download</a>`;
+          document.getElementById("info").style.display = "block";
+          document.getElementById("preview").innerHTML = `<img src="${outUrl}" style="max-width:100%;margin-top:1rem;border-radius:8px">`;
+          URL.revokeObjectURL(url);
+        }, "image/jpeg", quality);
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

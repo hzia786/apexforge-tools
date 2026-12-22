@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta Tags Analyzer — SEOXoom Tools</title>
+  <meta name="description" content="Analyze title, meta description, Open Graph, and Twitter tags from HTML. Free SEO tool from SEO XOOM.">
+  <link rel="canonical" href="https://tools.seoxoom.com/tools/meta-tags-analyzer.html">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <nav style="font-size:.9rem;color:#64748b;margin-bottom:1rem"><a href="/">Home</a> / <a href="/tools/category-seo.html">SEO Tools</a> / Meta Tags Analyzer</nav>
+    <h1>Meta Tags Analyzer</h1>
+    <p class="desc">Paste your page HTML (or just the <head>) to extract and evaluate title, meta description, canonical, Open Graph, and Twitter tags. Runs entirely in the browser.</p>
+    <div class="tool-ui">
+      <label>Paste HTML</label>
+      <textarea id="html" placeholder="<html>...<head>...</head>..."></textarea>
+      <div class="actions">
+        <button class="btn" onclick="analyze()">Analyze Meta Tags</button>
+        <button class="btn btn-outline" onclick="document.getElementById('html').value='';document.getElementById('result').innerHTML='';document.getElementById('result').style.display='none'">Reset</button>
+      </div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+    <div class="faq">
+      <details open><summary><strong>How it works</strong></summary><p>We parse the pasted HTML client-side and check length, presence, and basic best practices for title and description. No server request is made.</p></details>
+    </div>
+    <div class="related"><h2>Related</h2><div class="grid"><a href="/tools/meta-tag-generator.html" class="card"><h3>Meta Tag Generator</h3><p>Create optimized tags</p></a><a href="/tools/open-graph-generator.html" class="card"><h3>Open Graph Generator</h3><p>Social sharing tags</p></a></div></div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+  <script>
+    function analyze() {
+      const raw = document.getElementById("html").value.trim();
+      const result = document.getElementById("result");
+      if (!raw) { result.style.display="block"; result.innerHTML="Paste some HTML first."; return; }
+      const doc = new DOMParser().parseFromString(raw, "text/html");
+      const title = doc.querySelector("title")?.textContent?.trim() || "";
+      const desc = doc.querySelector('meta[name="description"]')?.getAttribute("content") || "";
+      const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute("href") || "";
+      const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute("content") || "";
+      const ogDesc = doc.querySelector('meta[property="og:description"]')?.getAttribute("content") || "";
+      const ogImage = doc.querySelector('meta[property="og:image"]')?.getAttribute("content") || "";
+      const twCard = doc.querySelector('meta[name="twitter:card"]')?.getAttribute("content") || "";
+      const robots = doc.querySelector('meta[name="robots"]')?.getAttribute("content") || "";
+
+      function status(ok, msg) { return ok ? "✅ " + msg : "⚠️ " + msg; }
+      let html = "";
+      html += "<strong>Title</strong> (" + title.length + " chars): " + (title || "(missing)") + "<br>";
+      html += status(title.length >= 30 && title.length <= 60, title.length === 0 ? "Missing title" : title.length < 30 ? "Title short" : title.length > 60 ? "Title long" : "Title length good") + "<br><br>";
+      html += "<strong>Meta description</strong> (" + desc.length + " chars): " + (desc || "(missing)") + "<br>";
+      html += status(desc.length >= 120 && desc.length <= 160, desc.length === 0 ? "Missing description" : desc.length < 120 ? "Description short" : desc.length > 160 ? "Description long" : "Description length good") + "<br><br>";
+      html += "<strong>Canonical:</strong> " + (canonical || "(none)") + "<br>";
+      html += "<strong>Robots:</strong> " + (robots || "(none)") + "<br><br>";
+      html += "<strong>Open Graph</strong><br>";
+      html += "og:title: " + (ogTitle || "(missing)") + "<br>";
+      html += "og:description: " + (ogDesc || "(missing)") + "<br>";
+      html += "og:image: " + (ogImage || "(missing)") + "<br><br>";
+      html += "<strong>Twitter Card:</strong> " + (twCard || "(none)") + "<br>";
+      result.innerHTML = html;
+      result.style.display = "block";
+    }
+  </script>
+</body>
+</html>

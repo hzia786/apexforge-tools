@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Is My Browser — SEOXoom Tools</title>
+  <meta name="description" content="Detect your browser, OS, screen resolution, and language.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>What Is My Browser</h1>
+    <p class="desc">Instant client-side detection of your browser environment.</p>
+    <div class="tool-ui">
+      <div id="result" class="result"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEOXoom Tools</div></footer>
+  <script>
+    const ua = navigator.userAgent;
+    document.getElementById("result").innerHTML = `
+      <strong>User Agent:</strong> ${ua}<br>
+      <strong>Platform:</strong> ${navigator.platform}<br>
+      <strong>Language:</strong> ${navigator.language}<br>
+      <strong>Screen:</strong> ${screen.width} × ${screen.height}<br>
+      <strong>Viewport:</strong> ${window.innerWidth} × ${window.innerHeight}<br>
+      <strong>Cookies enabled:</strong> ${navigator.cookieEnabled}
+    `;
+  </script>
+</body>
+</html>

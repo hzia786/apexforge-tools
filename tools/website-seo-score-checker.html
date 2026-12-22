@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website SEO Score Checker — SEOXoom Tools</title>
+  <meta name="description" content="Run a practical on-page SEO checklist. Free tool from SEO XOOM.">
+  <link rel="canonical" href="https://tools.seoxoom.com/tools/website-seo-score-checker.html">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo">SEO<span>Xoom</span> Tools</a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav>
+    </div>
+  </header>
+  <main class="container tool-page">
+    <h1>Website SEO Score Checker</h1>
+    <p class="desc">Interactive on-page SEO checklist. Answer the questions based on your page to get a practical score and recommendations. Full automated crawls require a backend.</p>
+    <div class="tool-ui">
+      <form id="checklist" onsubmit="return score(event)">
+        <label><input type="checkbox" name="title"> Unique, descriptive title tag (50–60 chars)</label><br>
+        <label><input type="checkbox" name="desc"> Compelling meta description (120–160 chars)</label><br>
+        <label><input type="checkbox" name="h1"> Single clear H1 matching intent</label><br>
+        <label><input type="checkbox" name="headings"> Logical H2/H3 structure</label><br>
+        <label><input type="checkbox" name="canonical"> Canonical URL set</label><br>
+        <label><input type="checkbox" name="og"> Open Graph tags present</label><br>
+        <label><input type="checkbox" name="alt"> Images have descriptive alt text</label><br>
+        <label><input type="checkbox" name="speed"> Page loads quickly (LCP < 2.5s)</label><br>
+        <label><input type="checkbox" name="mobile"> Mobile-friendly / responsive</label><br>
+        <label><input type="checkbox" name="https"> Served over HTTPS</label><br>
+        <label><input type="checkbox" name="indexable"> Page is indexable (no noindex)</label><br>
+        <label><input type="checkbox" name="internal"> Useful internal links</label><br>
+        <div class="actions"><button class="btn" type="submit">Calculate Score</button></div>
+      </form>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+  <script>
+    function score(e) {
+      e.preventDefault();
+      const boxes = document.querySelectorAll("#checklist input[type=checkbox]");
+      const total = boxes.length;
+      const checked = [...boxes].filter(b => b.checked).length;
+      const pct = Math.round((checked / total) * 100);
+      let grade = "Needs work";
+      if (pct >= 90) grade = "Excellent";
+      else if (pct >= 70) grade = "Good";
+      else if (pct >= 50) grade = "Fair";
+      document.getElementById("result").innerHTML = `<strong>Score: ${pct}/100</strong> — ${grade}<br><br>Checked ${checked} of ${total} best practices. Use the Meta Tags Analyzer and Page Speed Test for deeper checks.`;
+      document.getElementById("result").style.display = "block";
+      return false;
+    }
+  </script>
+</body>
+</html>
