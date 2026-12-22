@@ -1,0 +1,6 @@
+# Cloudflare Pages / Workers deploy settings
+# Build command: (leave empty)
+# Deploy command: npx wrangler deploy
+# Output: .
+#
+# Custom domain: tools.seoxoom.com
