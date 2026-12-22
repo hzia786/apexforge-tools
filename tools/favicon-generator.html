@@ -1,1 +1,44 @@
-<!DOCTYPE html><html><head><title>Favicon Generator - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Favicon Generator</h1><p>Generate favicons in multiple sizes.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favicon Generator — SEOXoom Tools</title>
+  <meta name="description" content="Generate a simple favicon from text or color. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Favicon Generator</h1>
+    <p class="desc">Create a simple square favicon with text or solid color.</p>
+    <div class="tool-ui">
+      <input type="text" id="text" placeholder="1–2 letters (e.g. SX)" maxlength="2" value="SX">
+      <label>Background color <input type="color" id="bg" value="#059669"></label>
+      <label>Text color <input type="color" id="fg" value="#ffffff"></label>
+      <div class="actions"><button class="btn" onclick="gen()">Generate</button></div>
+      <canvas id="c" width="64" height="64" style="border:1px solid #e2e8f0;margin-top:1rem"></canvas>
+      <div id="dl"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function gen() {
+      const c = document.getElementById("c");
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = document.getElementById("bg").value;
+      ctx.fillRect(0, 0, 64, 64);
+      ctx.fillStyle = document.getElementById("fg").value;
+      ctx.font = "bold 28px system-ui";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(document.getElementById("text").value || "S", 32, 34);
+      c.toBlob(b => {
+        const url = URL.createObjectURL(b);
+        document.getElementById("dl").innerHTML = `<a href="${url}" download="favicon.png" class="btn" style="margin-top:.75rem;display:inline-block">Download PNG</a>`;
+      });
+    }
+    gen();
+  </script>
+</body>
+</html>

@@ -1,1 +1,38 @@
-<!DOCTYPE html><html><head><title>Long-Tail Keyword Suggestion - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Long-Tail Keyword Suggestion</h1><p>Suggest long-tail variations.</p><p>Status: Planned</p><p>Engine: backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Long-Tail Keyword Suggestion — SEOXoom Tools</title>
+  <meta name="description" content="Generate long-tail keyword variations from a seed. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Long-Tail Keyword Suggestion Tool</h1>
+    <p class="desc">Generate practical long-tail variations from a seed keyword. These are pattern-based suggestions, not live search-volume data.</p>
+    <div class="tool-ui">
+      <input type="text" id="seed" placeholder="e.g. SEO tools">
+      <div class="actions"><button class="btn" onclick="suggest()">Generate Suggestions</button></div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    const prefixes = ["best", "free", "how to", "what is", "top", "cheap", "online", "professional"];
+    const suffixes = ["for beginners", "near me", "2026", "guide", "examples", "checklist", "vs", "tips", "tutorial", "for small business"];
+    function suggest() {
+      const s = document.getElementById("seed").value.trim();
+      if (!s) return;
+      const ideas = new Set();
+      prefixes.forEach(p => ideas.add(`${p} ${s}`));
+      suffixes.forEach(x => ideas.add(`${s} ${x}`));
+      ideas.add(`how to use ${s}`);
+      ideas.add(`${s} free online`);
+      document.getElementById("result").innerHTML = [...ideas].map(i => "• " + i).join("<br>");
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>

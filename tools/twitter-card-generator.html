@@ -1,1 +1,40 @@
-<!DOCTYPE html><html><head><title>Twitter Card Generator - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Twitter Card Generator</h1><p>Generate Twitter Card meta tags.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twitter Card Generator — SEOXoom Tools</title>
+  <meta name="description" content="Generate Twitter Card meta tags. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Twitter Card Generator</h1>
+    <p class="desc">Create Twitter/X Card meta tags for better social previews.</p>
+    <div class="tool-ui">
+      <input type="text" id="title" placeholder="Title">
+      <textarea id="desc" placeholder="Description"></textarea>
+      <input type="url" id="image" placeholder="Image URL">
+      <select id="card"><option value="summary">summary</option><option value="summary_large_image" selected>summary_large_image</option></select>
+      <div class="actions"><button class="btn" onclick="gen()">Generate</button><button class="btn btn-outline" onclick="copy()">Copy</button></div>
+      <pre id="result" class="result" style="display:none"></pre>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function gen() {
+      const t = document.getElementById("title").value || "Title";
+      const d = document.getElementById("desc").value || "";
+      const i = document.getElementById("image").value || "";
+      const c = document.getElementById("card").value;
+      let s = `<meta name="twitter:card" content="${c}">\n<meta name="twitter:title" content="${t}">\n<meta name="twitter:description" content="${d}">\n`;
+      if (i) s += `<meta name="twitter:image" content="${i}">\n`;
+      const el = document.getElementById("result");
+      el.textContent = s;
+      el.style.display = "block";
+    }
+    function copy() { navigator.clipboard.writeText(document.getElementById("result").textContent); }
+  </script>
+</body>
+</html>

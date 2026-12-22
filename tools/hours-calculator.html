@@ -1,1 +1,35 @@
-<!DOCTYPE html><html><head><title>Hours Calculator - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Hours Calculator</h1><p>Calculate hours between times.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hours Calculator — SEOXoom Tools</title>
+  <meta name="description" content="Calculate hours and minutes between two times. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Hours Calculator</h1>
+    <p class="desc">Calculate the duration between a start and end time.</p>
+    <div class="tool-ui">
+      <label>Start <input type="time" id="start" value="09:00"></label>
+      <label>End <input type="time" id="end" value="17:30"></label>
+      <div class="actions"><button class="btn" onclick="calc()">Calculate</button></div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function calc() {
+      const [sh, sm] = document.getElementById("start").value.split(":").map(Number);
+      const [eh, em] = document.getElementById("end").value.split(":").map(Number);
+      let mins = (eh * 60 + em) - (sh * 60 + sm);
+      if (mins < 0) mins += 24 * 60;
+      const h = Math.floor(mins / 60), m = mins % 60;
+      document.getElementById("result").innerHTML = `<strong>${h} hours ${m} minutes</strong> (${(mins/60).toFixed(2)} decimal hours)`;
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>

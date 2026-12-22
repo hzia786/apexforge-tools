@@ -4,7 +4,7 @@ const TOOLS = [
   // A. Text Analysis and AI Writing (19)
   { id: "plagiarism-checker", name: "Plagiarism Checker", category: "Text", slug: "plagiarism-checker", desc: "Check text originality against accessible sources.", engine: "backend", free: true, status: "Planned" },
   { id: "article-rewriter", name: "Article Rewriter", category: "Text", slug: "article-rewriter", desc: "Rewrite articles while preserving meaning.", engine: "backend/AI", free: true, status: "Planned" },
-  { id: "grammar-checker", name: "Grammar Checker", category: "Text", slug: "grammar-checker", desc: "Detect grammar, spelling, and punctuation issues.", engine: "client+backend", free: true, status: "In Development" },
+  { id: "grammar-checker", name: "Grammar Checker", category: "Text", slug: "grammar-checker", desc: "Detect grammar, spelling, and punctuation issues.", engine: "client+backend", free: true, status: "Planned" },
   { id: "paraphrasing-tool", name: "Paraphrasing Tool", category: "Text", slug: "paraphrasing-tool", desc: "Paraphrase sentences and paragraphs.", engine: "backend/AI", free: true, status: "Planned" },
   { id: "uppercase-to-lowercase", name: "Uppercase to Lowercase", category: "Text", slug: "uppercase-to-lowercase", desc: "Convert text case instantly.", engine: "client", free: true, status: "Functional" },
   { id: "image-to-text", name: "Image to Text Converter", category: "Text", slug: "image-to-text", desc: "Extract text from images (OCR).", engine: "backend/OCR", free: true, status: "Planned" },
@@ -14,7 +14,7 @@ const TOOLS = [
   { id: "online-text-editor", name: "Online Text Editor", category: "Text", slug: "online-text-editor", desc: "Simple rich text editing in the browser.", engine: "client", free: true, status: "Functional" },
   { id: "speech-to-text", name: "Speech to Text", category: "Text", slug: "speech-to-text", desc: "Convert speech to text using browser APIs.", engine: "client", free: true, status: "Functional" },
   { id: "ai-content-detector", name: "AI Content Detector", category: "Text", slug: "ai-content-detector", desc: "Estimate likelihood of AI-generated text (probabilistic).", engine: "backend", free: true, status: "Planned" },
-  { id: "text-summarizer", name: "Text Summarizer", category: "Text", slug: "text-summarizer", desc: "Create concise summaries of long text.", engine: "client+backend", free: true, status: "In Development" },
+  { id: "text-summarizer", name: "Text Summarizer", category: "Text", slug: "text-summarizer", desc: "Create concise summaries of long text.", engine: "client+backend", free: true, status: "Functional" },
   { id: "ocr", name: "OCR", category: "Text", slug: "ocr", desc: "Optical character recognition for documents.", engine: "backend", free: true, status: "Planned" },
   { id: "image-translator", name: "Image Translator", category: "Text", slug: "image-translator", desc: "OCR + translate text from images.", engine: "backend", free: true, status: "Planned" },
   { id: "citation-generator", name: "Citation Generator", category: "Text", slug: "citation-generator", desc: "Generate APA, MLA, Chicago, Harvard citations.", engine: "client", free: true, status: "Functional" },
@@ -53,12 +53,12 @@ const TOOLS = [
   { id: "keyword-position", name: "Keyword Position Checker", category: "Keyword", slug: "keyword-position-checker", desc: "Check keyword rankings (requires SERP provider).", engine: "backend", free: false, status: "Planned" },
   { id: "keyword-density", name: "Keyword Density Checker", category: "Keyword", slug: "keyword-density-checker", desc: "Analyze keyword frequency and density.", engine: "client", free: true, status: "Functional" },
   { id: "keyword-research", name: "Keyword Research Tool", category: "Keyword", slug: "keyword-research-tool", desc: "Discover keywords (requires data provider).", engine: "backend", free: false, status: "Planned" },
-  { id: "long-tail-keyword", name: "Long-Tail Keyword Suggestion", category: "Keyword", slug: "long-tail-keyword-suggestion", desc: "Suggest long-tail variations.", engine: "backend", free: true, status: "Planned" },
+  { id: "long-tail-keyword", name: "Long-Tail Keyword Suggestion", category: "Keyword", slug: "long-tail-keyword-suggestion", desc: "Suggest long-tail variations.", engine: "backend", free: true, status: "Functional" },
   { id: "keyword-difficulty", name: "Keyword Difficulty Checker", category: "Keyword", slug: "keyword-difficulty-checker", desc: "Estimate ranking difficulty (third-party metrics).", engine: "backend", free: false, status: "Planned" },
 
   // E. Backlink Tools (2)
   { id: "backlink-checker", name: "Backlink Checker", category: "Backlink", slug: "backlink-checker", desc: "View referring domains and links (requires SEO data provider).", engine: "backend", free: false, status: "Planned" },
-  { id: "backlink-maker", name: "Backlink Maker", category: "Backlink", slug: "backlink-maker", desc: "Educational tool for link building strategies (no automated spam).", engine: "client", free: true, status: "Planned" },
+  { id: "backlink-maker", name: "Backlink Maker", category: "Backlink", slug: "backlink-maker", desc: "Educational tool for link building strategies (no automated spam).", engine: "client", free: true, status: "Functional" },
 
   // F. Website Management (17)
   { id: "seo-score", name: "Website SEO Score Checker", category: "Website", slug: "website-seo-score-checker", desc: "Technical SEO audit checklist.", engine: "client", free: true, status: "Functional" },

@@ -1,1 +1,47 @@
-<!DOCTYPE html><html><head><title>Citation Generator - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Citation Generator</h1><p>Generate APA, MLA, Chicago, Harvard citations.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citation Generator — SEOXoom Tools</title>
+  <meta name="description" content="Generate APA, MLA, and Chicago citations. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Citation Generator</h1>
+    <p class="desc">Create basic APA, MLA, and Chicago citations for websites and articles.</p>
+    <div class="tool-ui">
+      <input type="text" id="author" placeholder="Author (Last, First)">
+      <input type="text" id="title" placeholder="Title">
+      <input type="text" id="site" placeholder="Website / Publisher">
+      <input type="url" id="url" placeholder="URL">
+      <input type="text" id="year" placeholder="Year" value="2026">
+      <label>Style</label>
+      <select id="style"><option>APA</option><option>MLA</option><option>Chicago</option></select>
+      <div class="actions"><button class="btn" onclick="generate()">Generate</button><button class="btn btn-outline" onclick="copyResult()">Copy</button></div>
+      <pre id="result" class="result" style="display:none"></pre>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function generate() {
+      const a = document.getElementById("author").value || "Author, A.";
+      const t = document.getElementById("title").value || "Title";
+      const s = document.getElementById("site").value || "Website";
+      const u = document.getElementById("url").value || "";
+      const y = document.getElementById("year").value || "n.d.";
+      const style = document.getElementById("style").value;
+      let c = "";
+      if (style === "APA") c = `${a} (${y}). ${t}. ${s}. ${u}`;
+      else if (style === "MLA") c = `${a}. "${t}." ${s}, ${y}, ${u}.`;
+      else c = `${a}. "${t}." ${s}. ${y}. ${u}.`;
+      const el = document.getElementById("result");
+      el.textContent = c;
+      el.style.display = "block";
+    }
+    function copyResult() { navigator.clipboard.writeText(document.getElementById("result").textContent); }
+  </script>
+</body>
+</html>

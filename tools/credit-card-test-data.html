@@ -1,1 +1,42 @@
-<!DOCTYPE html><html><head><title>Credit Card Test Data Generator - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Credit Card Test Data Generator</h1><p>Generate clearly marked non-functional test card numbers.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Test Data Generator — SEOXoom Tools</title>
+  <meta name="description" content="Generate clearly marked non-functional test card numbers. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Credit Card Test Data Generator</h1>
+    <p class="desc"><strong>Test numbers only.</strong> These are publicly documented non-functional numbers for payment form testing. They will not work for real transactions.</p>
+    <div class="tool-ui">
+      <div class="actions"><button class="btn" onclick="gen()">Generate Test Cards</button></div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    const cards = [
+      { brand: "Visa", number: "4111 1111 1111 1111" },
+      { brand: "Visa", number: "4012 8888 8888 1881" },
+      { brand: "Mastercard", number: "5555 5555 5555 4444" },
+      { brand: "Mastercard", number: "5105 1051 0510 5100" },
+      { brand: "Amex", number: "3782 822463 10005" },
+      { brand: "Discover", number: "6011 1111 1111 1117" }
+    ];
+    function gen() {
+      let html = "<strong>Non-functional test numbers only</strong><br><br>";
+      cards.forEach(c => {
+        const exp = "12/" + (new Date().getFullYear() + 2).toString().slice(-2);
+        const cvv = c.brand === "Amex" ? "1234" : "123";
+        html += `${c.brand}: ${c.number} · Exp ${exp} · CVV ${cvv}<br>`;
+      });
+      document.getElementById("result").innerHTML = html;
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>

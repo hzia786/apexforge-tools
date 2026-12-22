@@ -1,1 +1,41 @@
-<!DOCTYPE html><html><head><title>Uppercase to Lowercase - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Uppercase to Lowercase</h1><p>Convert text case instantly.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uppercase to Lowercase Converter — SEOXoom Tools</title>
+  <meta name="description" content="Convert text between uppercase, lowercase, title case, and sentence case. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Uppercase to Lowercase Converter</h1>
+    <p class="desc">Convert text case instantly. Runs entirely in your browser.</p>
+    <div class="tool-ui">
+      <textarea id="input" placeholder="Paste text here..."></textarea>
+      <div class="actions">
+        <button class="btn" onclick="convert('lower')">lowercase</button>
+        <button class="btn" onclick="convert('upper')">UPPERCASE</button>
+        <button class="btn" onclick="convert('title')">Title Case</button>
+        <button class="btn" onclick="convert('sentence')">Sentence case</button>
+        <button class="btn btn-outline" onclick="copyResult()">Copy</button>
+      </div>
+      <pre id="result" class="result" style="display:none"></pre>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM · <a href="https://seoxoom.com">seoxoom.com</a></div></footer>
+  <script>
+    function convert(mode) {
+      let t = document.getElementById("input").value;
+      if (mode === "lower") t = t.toLowerCase();
+      else if (mode === "upper") t = t.toUpperCase();
+      else if (mode === "title") t = t.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+      else if (mode === "sentence") t = t.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
+      show(t);
+    }
+    function show(t) { const el = document.getElementById("result"); el.textContent = t; el.style.display = "block"; }
+    function copyResult() { const t = document.getElementById("result").textContent; if (t) navigator.clipboard.writeText(t); }
+  </script>
+</body>
+</html>

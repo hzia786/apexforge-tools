@@ -1,1 +1,33 @@
-<!DOCTYPE html><html><head><title>HTML Viewer - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>HTML Viewer</h1><p>Safely preview HTML.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Viewer — SEOXoom Tools</title>
+  <meta name="description" content="Safely preview HTML in a sandboxed frame. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>HTML Viewer</h1>
+    <p class="desc">Preview HTML safely in a sandboxed iframe. Scripts are restricted.</p>
+    <div class="tool-ui">
+      <textarea id="html" placeholder="<h1>Hello</h1><p>Preview</p>"></textarea>
+      <div class="actions"><button class="btn" onclick="preview()">Preview</button></div>
+      <iframe id="frame" sandbox="allow-same-origin" style="width:100%;height:320px;border:1px solid #e2e8f0;border-radius:8px;margin-top:1rem;background:#fff"></iframe>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function preview() {
+      const html = document.getElementById("html").value;
+      const frame = document.getElementById("frame");
+      const doc = frame.contentDocument || frame.contentWindow.document;
+      doc.open();
+      doc.write(html);
+      doc.close();
+    }
+  </script>
+</body>
+</html>

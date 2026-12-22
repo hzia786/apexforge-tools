@@ -1,1 +1,43 @@
-<!DOCTYPE html><html><head><title>Text Summarizer - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Text Summarizer</h1><p>Create concise summaries of long text.</p><p>Status: In Development</p><p>Engine: client+backend</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Summarizer — SEOXoom Tools</title>
+  <meta name="description" content="Create an extractive summary of long text. Free client-side tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Text Summarizer</h1>
+    <p class="desc">Extractive summarizer: scores sentences by word frequency and returns the top ones. Fully client-side.</p>
+    <div class="tool-ui">
+      <textarea id="input" placeholder="Paste a long article..."></textarea>
+      <label>Number of sentences: <input type="number" id="n" value="3" min="1" max="10" style="width:80px"></label>
+      <div class="actions"><button class="btn" onclick="summarize()">Summarize</button><button class="btn btn-outline" onclick="copyResult()">Copy</button></div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function summarize() {
+      const text = document.getElementById("input").value.trim();
+      const n = parseInt(document.getElementById("n").value) || 3;
+      if (!text) return;
+      const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+      const words = text.toLowerCase().match(/\b\w+\b/g) || [];
+      const freq = {};
+      words.forEach(w => freq[w] = (freq[w] || 0) + 1);
+      const scored = sentences.map(s => {
+        const sw = s.toLowerCase().match(/\b\w+\b/g) || [];
+        const score = sw.reduce((a, w) => a + (freq[w] || 0), 0);
+        return { s: s.trim(), score };
+      }).sort((a, b) => b.score - a.score).slice(0, n);
+      document.getElementById("result").innerHTML = scored.map(x => x.s).join(" ");
+      document.getElementById("result").style.display = "block";
+    }
+    function copyResult() { navigator.clipboard.writeText(document.getElementById("result").textContent); }
+  </script>
+</body>
+</html>

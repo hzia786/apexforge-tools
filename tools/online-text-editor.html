@@ -1,1 +1,38 @@
-<!DOCTYPE html><html><head><title>Online Text Editor - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Online Text Editor</h1><p>Simple rich text editing in the browser.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Text Editor — SEOXoom Tools</title>
+  <meta name="description" content="Simple browser text editor with formatting. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Online Text Editor</h1>
+    <p class="desc">Basic rich-text area. Content stays in your browser.</p>
+    <div class="tool-ui">
+      <div class="actions">
+        <button class="btn btn-outline" onclick="document.execCommand('bold')">Bold</button>
+        <button class="btn btn-outline" onclick="document.execCommand('italic')">Italic</button>
+        <button class="btn btn-outline" onclick="document.execCommand('underline')">Underline</button>
+        <button class="btn btn-outline" onclick="document.execCommand('insertUnorderedList')">List</button>
+        <button class="btn" onclick="download()">Download .txt</button>
+      </div>
+      <div id="editor" contenteditable="true" style="min-height:240px;border:1px solid #e2e8f0;border-radius:8px;padding:1rem;background:#fff"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function download() {
+      const text = document.getElementById("editor").innerText;
+      const blob = new Blob([text], {type: "text/plain"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "document.txt";
+      a.click();
+    }
+  </script>
+</body>
+</html>

@@ -1,1 +1,46 @@
-<!DOCTYPE html><html><head><title>Speech to Text - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Speech to Text</h1><p>Convert speech to text using browser APIs.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speech to Text — SEOXoom Tools</title>
+  <meta name="description" content="Convert speech to text using your browser’s speech recognition. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Speech to Text</h1>
+    <p class="desc">Uses the Web Speech API. Works best in Chrome. Audio stays on your device.</p>
+    <div class="tool-ui">
+      <div class="actions">
+        <button class="btn" id="start">Start Listening</button>
+        <button class="btn btn-outline" id="stop">Stop</button>
+        <button class="btn btn-outline" onclick="copyResult()">Copy</button>
+      </div>
+      <textarea id="result" placeholder="Transcript will appear here..."></textarea>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let rec;
+    if (SpeechRecognition) {
+      rec = new SpeechRecognition();
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.onresult = (e) => {
+        let t = "";
+        for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+        document.getElementById("result").value = t;
+      };
+    }
+    document.getElementById("start").onclick = () => {
+      if (!rec) return alert("Speech recognition not supported in this browser. Try Chrome.");
+      rec.start();
+    };
+    document.getElementById("stop").onclick = () => rec && rec.stop();
+    function copyResult() { navigator.clipboard.writeText(document.getElementById("result").value); }
+  </script>
+</body>
+</html>

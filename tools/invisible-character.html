@@ -1,1 +1,32 @@
-<!DOCTYPE html><html><head><title>Invisible Character Generator - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Invisible Character Generator</h1><p>Generate zero-width and invisible characters.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invisible Character Generator — SEOXoom Tools</title>
+  <meta name="description" content="Generate zero-width and invisible Unicode characters. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Invisible Character Generator</h1>
+    <p class="desc">Copy zero-width and other invisible Unicode characters.</p>
+    <div class="tool-ui">
+      <button class="btn" onclick="copy('\u200B')">Copy Zero-Width Space</button>
+      <button class="btn" onclick="copy('\u200C')">Copy Zero-Width Non-Joiner</button>
+      <button class="btn" onclick="copy('\u200D')">Copy Zero-Width Joiner</button>
+      <button class="btn" onclick="copy('\uFEFF')">Copy BOM / ZWNBSP</button>
+      <p id="msg" style="margin-top:1rem;color:#059669"></p>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    function copy(ch) {
+      navigator.clipboard.writeText(ch).then(() => {
+        document.getElementById("msg").textContent = "Copied invisible character to clipboard.";
+      });
+    }
+  </script>
+</body>
+</html>

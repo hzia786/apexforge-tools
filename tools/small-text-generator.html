@@ -1,1 +1,50 @@
-<!DOCTYPE html><html><head><title>Small Text Generator - SEOXoom</title><link rel=stylesheet href=/css/styles.css></head><body class=container><h1>Small Text Generator</h1><p>Generate small/superscript text styles.</p><p>Status: Functional</p><p>Engine: client</p><p>Availability: Free</p><p>Functional client-side tools work now. Others are planned with real providers only - no fake data.</p><p><a href=/tools/all.html>All Tools</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small Text Generator — SEOXoom Tools</title>
+  <meta name="description" content="Generate small, superscript, and stylized text. Free tool from SEO XOOM.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header><div class="container nav"><a href="/" class="logo">SEO<span>Xoom</span> Tools</a><nav class="nav-links"><a href="/">Home</a><a href="/tools/all.html">All Tools</a></nav></div></header>
+  <main class="container tool-page">
+    <h1>Small Text Generator</h1>
+    <p class="desc">Convert normal text into small caps, superscript, or subscript Unicode styles.</p>
+    <div class="tool-ui">
+      <input type="text" id="input" placeholder="Type text">
+      <div class="actions">
+        <button class="btn" onclick="gen('small')">Small</button>
+        <button class="btn" onclick="gen('super')">Superscript</button>
+        <button class="btn" onclick="gen('sub')">Subscript</button>
+        <button class="btn btn-outline" onclick="copyResult()">Copy</button>
+      </div>
+      <div id="result" class="result" style="display:none"></div>
+    </div>
+  </main>
+  <footer><div class="container footer-bottom">© 2026 SEO XOOM</div></footer>
+  <script>
+    const maps = {
+      small: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      smallTo: "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ",
+      super: "0123456789abcdefghijklmnopqrstuvwxyz",
+      superTo: "⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖᵠʳˢᵗᵘᵛʷˣʸᶻ",
+      sub: "0123456789aeiou",
+      subTo: "₀₁₂₃₄₅₆₇₈₉ₐₑᵢₒᵤ"
+    };
+    function gen(type) {
+      const t = document.getElementById("input").value;
+      let from = maps[type], to = maps[type + "To"];
+      let out = "";
+      for (const c of t) {
+        const i = from.indexOf(c.toLowerCase());
+        out += i >= 0 ? to[i] : c;
+      }
+      document.getElementById("result").textContent = out;
+      document.getElementById("result").style.display = "block";
+    }
+    function copyResult() { navigator.clipboard.writeText(document.getElementById("result").textContent); }
+  </script>
+</body>
+</html>
