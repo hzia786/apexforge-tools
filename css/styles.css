@@ -233,7 +233,9 @@ textarea { min-height: 160px; resize: vertical; }
   white-space: pre-wrap;
   word-break: break-word;
 }
-.related { margin-top: 2.5rem; }
+.tool-article { margin-top: 2rem; max-width: 720px; }
+.tool-article h2 { font-size: 1.25rem; margin: 1.25rem 0 .5rem; }
+.tool-article p { margin: 0 0 .75rem; color: var(--text); }
 .faq { margin-top: 2rem; }
 .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: .75rem 1rem; margin-bottom: .5rem; }
 
