@@ -250,7 +250,7 @@ footer a { color: #94a3b8; }
 .footer-bottom { border-top: 1px solid #1e293b; margin-top: 2rem; padding-top: 1.5rem; text-align: center; font-size: .9rem; }
 
 @media (max-width: 768px) {
-  .nav-links { display: none; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: .5rem; }
   .search-wrap input { width: 180px; }
   .hero h1 { font-size: 2rem; }
 }
