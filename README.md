@@ -2,7 +2,7 @@
 
 **100+ Free SEO & Online Tools** — Official tools platform for [SEO XOOM](https://seoxoom.com).
 
-Static site ready for **GitHub + Cloudflare Pages** (recommended domain: `tools.seoxoom.com` or `webtools.seoxoom.com`).
+Static site ready for **GitHub + Cloudflare Pages** (recommended domain: `webtools.seoxoom.com` or `webwebtools.seoxoom.com`).
 
 ## Phase status
 | Phase | Focus | Status |
@@ -26,7 +26,7 @@ Tools that require third-party SEO data (backlinks, DA, keyword difficulty, SERP
 1. Push folder to GitHub
 2. Cloudflare Pages → connect repo
 3. Build: none · Output: `/`
-4. Custom domain: `tools.seoxoom.com`
+4. Custom domain: `webtools.seoxoom.com`
 
 ## Next backend phase
 FastAPI + PostgreSQL + Redis + provider adapters for real SEO metrics, PDF engines, auth, and usage limits.

@@ -1,6 +1,6 @@
 # Deploy SEOXoom Tools on Cloudflare Pages
 
-Static site. No build step. Recommended domain: `tools.seoxoom.com`
+Static site. No build step. Recommended domain: `webtools.seoxoom.com`
 
 ## 1. Push to GitHub
 1. Create a repository (e.g. `seoxoom-tools`).
@@ -35,7 +35,7 @@ npx wrangler deploy
 Do not add a `_redirects` file with comments. Cloudflare rejects those.
 
 ## 3. Custom domain
-1. Pages project → Custom domains → Add `tools.seoxoom.com`.
+1. Pages project → Custom domains → Add `webtools.seoxoom.com`.
 2. Cloudflare will add the CNAME/DNS record if the zone is on Cloudflare.
 3. Wait for the certificate.
 
@@ -49,6 +49,6 @@ Ad slots are in the layout (`ad-slot` class). After approval:
 3. Do not place ads over buttons or inputs.
 
 ## 6. After deploy
-- Home: `https://tools.seoxoom.com/`
-- All tools: `https://tools.seoxoom.com/tools/all.html`
-- Example: `https://tools.seoxoom.com/tools/keyword-density-checker.html`
+- Home: `https://webtools.seoxoom.com/`
+- All tools: `https://webtools.seoxoom.com/tools/all.html`
+- Example: `https://webtools.seoxoom.com/tools/keyword-density-checker.html`
